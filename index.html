@@ -22,6 +22,20 @@
         }
         .header h1 { font-size: 24px; color: #fff; }
         .header .timestamp { color: #888; font-size: 14px; }
+        .status-banner {
+            background: #1a3a1a;
+            border: 1px solid #2d5a2d;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .status-banner.warning {
+            background: #3a2d1a;
+            border-color: #5a4a2d;
+        }
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -49,464 +63,262 @@
             justify-content: center;
             font-size: 20px;
         }
-        .card-title {
-            font-size: 16px;
-            font-weight: 600;
-        }
-        .card-subtitle {
+        .card-title { font-size: 18px; font-weight: 600; }
+        .card-status {
             font-size: 12px;
-            color: #888;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-left: auto;
         }
-        .metric-row {
+        .status-active { background: #1a3a1a; color: #4caf50; }
+        .status-cron { background: #1a2d3a; color: #2196f3; }
+        .metric {
             display: flex;
             justify-content: space-between;
             padding: 10px 0;
-            border-bottom: 1px solid #2a2a2a;
+            border-bottom: 1px solid #333;
         }
-        .metric-row:last-child { border-bottom: none; }
-        .metric-row.clickable {
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        .metric-row.clickable:hover {
-            background: #252525;
-            margin: 0 -10px;
-            padding: 10px;
-            border-radius: 6px;
-        }
-        .metric-label { color: #888; font-size: 13px; }
-        .metric-value {
-            font-weight: 600;
-            font-size: 14px;
-        }
-        .metric-value.good { color: #4ade80; }
-        .metric-value.warn { color: #fbbf24; }
-        .metric-value.bad { color: #f87171; }
-        .status-badge {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 500;
-        }
-        .status-active { background: rgba(74, 222, 128, 0.2); color: #4ade80; }
-        .status-paused { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
-        .status-error { background: rgba(248, 113, 113, 0.2); color: #f87171; }
-        .summary-bar {
-            display: flex;
-            gap: 20px;
+        .metric:last-child { border-bottom: none; }
+        .metric-label { color: #888; }
+        .metric-value { font-weight: 600; }
+        .deliverables {
             background: #1a1a1a;
             border-radius: 12px;
             padding: 20px;
             border: 1px solid #333;
             margin-bottom: 20px;
         }
-        .summary-item {
-            flex: 1;
-            text-align: center;
-        }
-        .summary-value {
-            font-size: 32px;
-            font-weight: 700;
-            color: #fff;
-        }
-        .summary-label {
-            font-size: 12px;
-            color: #888;
-            margin-top: 5px;
-        }
-        .progress-bar {
-            height: 6px;
-            background: #2a2a2a;
-            border-radius: 3px;
-            overflow: hidden;
-            margin-top: 8px;
-        }
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #00a884, #4ade80);
-            border-radius: 3px;
-            transition: width 0.3s ease;
-        }
-        .refresh-btn {
-            background: #00a884;
-            color: #fff;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 500;
-        }
-        .refresh-btn:hover { background: #00c49a; }
-        .section-title {
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #888;
-            margin: 30px 0 15px;
-        }
-        
-        /* Modal Styles */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-        .modal-overlay.active {
-            display: flex;
-        }
-        .modal {
-            background: #1a1a1a;
-            border-radius: 16px;
-            border: 1px solid #333;
-            max-width: 600px;
-            width: 100%;
-            max-height: 80vh;
-            overflow-y: auto;
-        }
-        .modal-header {
+        .deliverables h2 { margin-bottom: 15px; font-size: 20px; }
+        .deliverable-item {
+            padding: 10px;
+            border-bottom: 1px solid #333;
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            padding: 20px;
-            border-bottom: 1px solid #333;
         }
-        .modal-title {
-            font-size: 18px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        .deliverable-item:last-child { border-bottom: none; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
         }
-        .modal-close {
-            background: none;
-            border: none;
-            color: #888;
-            font-size: 24px;
-            cursor: pointer;
-            padding: 0;
-            width: 32px;
-            height: 32px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 6px;
-        }
-        .modal-close:hover {
-            background: #333;
-            color: #fff;
-        }
-        .modal-body {
-            padding: 20px;
-        }
-        .queue-item {
-            background: #252525;
+        .stat-card {
+            background: #1a1a1a;
             border-radius: 8px;
             padding: 15px;
-            margin-bottom: 12px;
-            border-left: 3px solid #00a884;
+            text-align: center;
+            border: 1px solid #333;
         }
-        .queue-item.priority-high { border-left-color: #f87171; }
-        .queue-item.priority-medium { border-left-color: #fbbf24; }
-        .queue-item.priority-low { border-left-color: #4ade80; }
-        .queue-item-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 8px;
-        }
-        .queue-item-title {
-            font-weight: 600;
-            font-size: 14px;
-        }
-        .queue-item-priority {
-            font-size: 11px;
-            padding: 2px 8px;
-            border-radius: 4px;
-            text-transform: uppercase;
-        }
-        .priority-high .queue-item-priority { background: rgba(248, 113, 113, 0.2); color: #f87171; }
-        .priority-medium .queue-item-priority { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
-        .priority-low .queue-item-priority { background: rgba(74, 222, 128, 0.2); color: #4ade80; }
-        .queue-item-desc {
-            font-size: 13px;
-            color: #aaa;
-            line-height: 1.5;
-        }
-        .queue-item-meta {
-            font-size: 11px;
+        .stat-value { font-size: 32px; font-weight: 700; color: #4caf50; }
+        .stat-label { color: #888; font-size: 14px; margin-top: 5px; }
+        .footer {
+            text-align: center;
             color: #666;
-            margin-top: 8px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
         }
     </style>
 </head>
 <body>
     <div class="header">
+        <h1>🦅 Agent Performance Dashboard</h1>
+        <div class="timestamp">Last Updated: Feb 5, 2026 4:50 PM EST</div>
+    </div>
+
+    <div class="status-banner warning">
+        <span>⚠️</span>
         <div>
-            <h1>🦅 Agent Performance Dashboard</h1>
-            <div class="timestamp">Last updated: <span id="timestamp">--</span></div>
-        </div>
-        <button class="refresh-btn" onclick="location.reload()">↻ Refresh</button>
-    </div>
-
-    <div class="summary-bar">
-        <div class="summary-item">
-            <div class="summary-value" id="total-tasks">--</div>
-            <div class="summary-label">Tasks Completed (24h)</div>
-        </div>
-        <div class="summary-item">
-            <div class="summary-value" id="active-agents">--</div>
-            <div class="summary-label">Active Agents</div>
-        </div>
-        <div class="summary-item">
-            <div class="summary-value" id="success-rate">--%</div>
-            <div class="summary-label">Success Rate</div>
-        </div>
-        <div class="summary-item">
-            <div class="summary-value" id="avg-response">--m</div>
-            <div class="summary-label">Avg Response Time</div>
+            <strong>Operating Mode:</strong> Routing Bug Workaround Active | 
+            Eagle = Interactive Only | Specialists = Progress Updates via Own Bots
         </div>
     </div>
 
-    <div class="section-title">Agent Status</div>
-    <div class="grid" id="agent-grid">
-        <!-- Agent cards will be populated here -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">32</div>
+            <div class="stat-label">Deliverables Today</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">5</div>
+            <div class="stat-label">Active Agents</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">13</div>
+            <div class="stat-label">Cron Jobs</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">17</div>
+            <div class="stat-label">Sessions</div>
+        </div>
     </div>
 
-    <div class="section-title">Recent Activity</div>
-    <div class="card">
-        <div id="activity-log">
-            <div class="metric-row">
-                <span class="metric-label">Loading activity data...</span>
+    <div class="grid">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon" style="background: #2d1a3a;">🦅</div>
+                <div class="card-title">Eagle</div>
+                <div class="card-status status-active">INTERACTIVE</div>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Role</span>
+                <span class="metric-value">Master Coordination</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Deliverables Today</span>
+                <span class="metric-value">32</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Status</span>
+                <span class="metric-value">Active (Your Chat)</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Next Action</span>
+                <span class="metric-value">Awaiting Decisions</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon" style="background: #1a2d3a;">🔎</div>
+                <div class="card-title">Intelo</div>
+                <div class="card-status status-cron">CRON-ONLY</div>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Role</span>
+                <span class="metric-value">Market Intelligence</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Prospects Found</span>
+                <span class="metric-value">30+</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Schedule</span>
+                <span class="metric-value">8 AM, 2 PM</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Status</span>
+                <span class="metric-value">Monitoring Markets</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon" style="background: #3a1a2d;">📝</div>
+                <div class="card-title">Connie</div>
+                <div class="card-status status-cron">CRON-ONLY</div>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Role</span>
+                <span class="metric-value">Content Strategy</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Templates Created</span>
+                <span class="metric-value">10</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Schedule</span>
+                <span class="metric-value">6 AM, 9 AM, 2 PM</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Status</span>
+                <span class="metric-value">Building Backlog</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon" style="background: #1a3a2d;">⚡</div>
+                <div class="card-title">Forge</div>
+                <div class="card-status status-cron">CRON-ONLY</div>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Role</span>
+                <span class="metric-value">Fitness Coaching</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Day</span>
+                <span class="metric-value">6/180</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Schedule</span>
+                <span class="metric-value">6 AM Daily</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Status</span>
+                <span class="metric-value">Daily Coaching Active</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon" style="background: #3a2d1a;">📈</div>
+                <div class="card-title">Crypto Trader</div>
+                <div class="card-status status-cron">CRON-ONLY</div>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Role</span>
+                <span class="metric-value">Paper Trading</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Portfolio</span>
+                <span class="metric-value">$1,913 (-4.4%)</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Schedule</span>
+                <span class="metric-value">7 AM, 6 PM, +2h</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Status</span>
+                <span class="metric-value">Day 6/21 Phase 1</span>
             </div>
         </div>
     </div>
 
-    <!-- Queue Details Modal -->
-    <div class="modal-overlay" id="queue-modal">
-        <div class="modal">
-            <div class="modal-header">
-                <div class="modal-title">
-                    <span id="modal-agent-icon">🦅</span>
-                    <span id="modal-agent-name">Agent Queue</span>
-                </div>
-                <button class="modal-close" onclick="closeModal()">×</button>
-            </div>
-            <div class="modal-body" id="modal-body">
-                <!-- Queue items will be populated here -->
-            </div>
+    <div class="deliverables">
+        <h2>📊 Recent Deliverables (Feb 5, 2026)</h2>
+        <div class="deliverable-item">
+            <span>6 AM Morning Ritual Quick Card</span>
+            <span style="color: #4caf50;">✓ Complete</span>
+        </div>
+        <div class="deliverable-item">
+            <span>Decision Dashboard</span>
+            <span style="color: #4caf50;">✓ Complete</span>
+        </div>
+        <div class="deliverable-item">
+            <span>AI Learning Curriculum (90-Day)</span>
+            <span style="color: #4caf50;">✓ Complete</span>
+        </div>
+        <div class="deliverable-item">
+            <span>CT Fintech Ecosystem Map</span>
+            <span style="color: #4caf50;">✓ Complete</span>
+        </div>
+        <div class="deliverable-item">
+            <span>Passive Income 90-Day Roadmap</span>
+            <span style="color: #4caf50;">✓ Complete</span>
+        </div>
+        <div class="deliverable-item">
+            <span>Peloton + Travel Workout Plan</span>
+            <span style="color: #4caf50;">✓ Complete</span>
+        </div>
+        <div class="deliverable-item">
+            <span>LinkedIn Automation Tools Comparison</span>
+            <span style="color: #4caf50;">✓ Complete</span>
+        </div>
+        <div class="deliverable-item">
+            <span>Fintech Prospects Expanded (30 Names)</span>
+            <span style="color: #4caf50;">✓ Complete</span>
+        </div>
+        <div style="padding: 10px; text-align: center; color: #888;">
+            + 24 more deliverables today
         </div>
     </div>
 
-    <script>
-        // Agent data with queue details
-        const agents = [
-            {
-                id: 'eagle',
-                name: 'Eagle',
-                icon: '🦅',
-                color: '#00a884',
-                status: 'active',
-                tasks24h: 12,
-                tasksTotal: 156,
-                successRate: 98,
-                avgResponse: '2.3m',
-                lastDelivery: '2m ago',
-                queue: 3,
-                queueItems: [
-                    {
-                        title: 'Build prospect scoring system for Intelo',
-                        priority: 'high',
-                        description: 'Automated scoring of prospects based on deal fit, timing, needs assessment. Prioritize outreach.',
-                        added: 'Feb 3, 2026'
-                    },
-                    {
-                        title: 'Implement crypto backtesting framework',
-                        priority: 'medium',
-                        description: 'Framework documented, deferred until paper trading completes (Feb 8) to gather sufficient data.',
-                        added: 'Feb 2, 2026'
-                    },
-                    {
-                        title: 'LinkedIn automation research',
-                        priority: 'low',
-                        description: 'Tools to help Connie schedule/post content.',
-                        added: 'Feb 2, 2026'
-                    }
-                ]
-            },
-            {
-                id: 'crypto-trader',
-                name: 'Crypto Trader',
-                icon: '📈',
-                color: '#f59e0b',
-                status: 'paused',
-                tasks24h: 0,
-                tasksTotal: 47,
-                successRate: 94,
-                avgResponse: '5.1m',
-                lastDelivery: 'Paused',
-                queue: 0,
-                queueItems: []
-            },
-            {
-                id: 'market-intel',
-                name: 'Intelo',
-                icon: '📊',
-                color: '#3b82f6',
-                status: 'paused',
-                tasks24h: 0,
-                tasksTotal: 23,
-                successRate: 100,
-                avgResponse: '8.4m',
-                lastDelivery: 'Paused',
-                queue: 0,
-                queueItems: []
-            },
-            {
-                id: 'content-strategist',
-                name: 'Connie',
-                icon: '✍️',
-                color: '#ec4899',
-                status: 'paused',
-                tasks24h: 0,
-                tasksTotal: 8,
-                successRate: 100,
-                avgResponse: '12.2m',
-                lastDelivery: 'Paused',
-                queue: 0,
-                queueItems: []
-            }
-        ];
-
-        const recentActivity = [
-            { time: '07:05 UTC', agent: 'Eagle', task: 'Fixed 3D Shape Builder black screen', status: 'success' },
-            { time: '06:58 UTC', agent: 'Eagle', task: 'Configured Moonshot API for free tier', status: 'success' },
-            { time: '06:48 UTC', agent: 'Eagle', task: 'Paused all sub-agent cron jobs', status: 'success' },
-            { time: '06:30 UTC', agent: 'Eagle', task: 'Created cost mitigation plan', status: 'success' },
-            { time: '07:00 EST', agent: 'Crypto Trader', task: 'Morning brief failed - config fixed', status: 'error' }
-        ];
-
-        function renderAgents() {
-            const grid = document.getElementById('agent-grid');
-            grid.innerHTML = agents.map(agent => `
-                <div class="card">
-                    <div class="card-header">
-                        <div class="card-icon" style="background: ${agent.color}20;">${agent.icon}</div>
-                        <div>
-                            <div class="card-title">${agent.name}</div>
-                            <div class="card-subtitle">
-                                <span class="status-badge status-${agent.status}">${agent.status}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="metric-row">
-                        <span class="metric-label">Tasks (24h)</span>
-                        <span class="metric-value ${agent.tasks24h > 0 ? 'good' : ''}">${agent.tasks24h}</span>
-                    </div>
-                    <div class="metric-row">
-                        <span class="metric-label">Total Tasks</span>
-                        <span class="metric-value">${agent.tasksTotal}</span>
-                    </div>
-                    <div class="metric-row">
-                        <span class="metric-label">Success Rate</span>
-                        <span class="metric-value ${agent.successRate >= 95 ? 'good' : 'warn'}">${agent.successRate}%</span>
-                    </div>
-                    <div class="metric-row">
-                        <span class="metric-label">Avg Response</span>
-                        <span class="metric-value">${agent.avgResponse}</span>
-                    </div>
-                    <div class="metric-row clickable" onclick="showQueueDetails('${agent.id}')">
-                        <span class="metric-label">Queue ${agent.queue > 0 ? '👆' : ''}</span>
-                        <span class="metric-value ${agent.queue > 3 ? 'warn' : ''}">${agent.queue} items</span>
-                    </div>
-                    <div class="progress-bar">
-                        <div class="progress-fill" style="width: ${agent.successRate}%"></div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function showQueueDetails(agentId) {
-            const agent = agents.find(a => a.id === agentId);
-            if (!agent || agent.queueItems.length === 0) {
-                alert(`${agent.name} has no items in queue.`);
-                return;
-            }
-
-            document.getElementById('modal-agent-icon').textContent = agent.icon;
-            document.getElementById('modal-agent-name').textContent = `${agent.name} Queue`;
-            
-            const modalBody = document.getElementById('modal-body');
-            modalBody.innerHTML = agent.queueItems.map(item => `
-                <div class="queue-item priority-${item.priority}">
-                    <div class="queue-item-header">
-                        <span class="queue-item-title">${item.title}</span>
-                        <span class="queue-item-priority">${item.priority}</span>
-                    </div>
-                    <div class="queue-item-desc">${item.description}</div>
-                    <div class="queue-item-meta">Added: ${item.added}</div>
-                </div>
-            `).join('');
-
-            document.getElementById('queue-modal').classList.add('active');
-        }
-
-        function closeModal() {
-            document.getElementById('queue-modal').classList.remove('active');
-        }
-
-        // Close modal when clicking outside
-        document.getElementById('queue-modal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeModal();
-            }
-        });
-
-        function renderActivity() {
-            const log = document.getElementById('activity-log');
-            log.innerHTML = recentActivity.map(activity => `
-                <div class="metric-row">
-                    <span class="metric-label">${activity.time} · ${activity.agent}</span>
-                    <span class="metric-value ${activity.status === 'error' ? 'bad' : 'good'}">${activity.task}</span>
-                </div>
-            `).join('');
-        }
-
-        function updateSummary() {
-            const totalTasks = agents.reduce((sum, a) => sum + a.tasks24h, 0);
-            const activeAgents = agents.filter(a => a.status === 'active').length;
-            const avgSuccess = Math.round(agents.reduce((sum, a) => sum + a.successRate, 0) / agents.length);
-            const avgResponse = '2.3m';
-
-            document.getElementById('total-tasks').textContent = totalTasks;
-            document.getElementById('active-agents').textContent = activeAgents;
-            document.getElementById('success-rate').textContent = avgSuccess + '%';
-            document.getElementById('avg-response').textContent = avgResponse;
-        }
-
-        function updateTimestamp() {
-            document.getElementById('timestamp').textContent = new Date().toLocaleString('en-US', {
-                timeZone: 'America/New_York',
-                month: 'short',
-                day: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit'
-            }) + ' EST';
-        }
-
-        // Initialize
-        renderAgents();
-        renderActivity();
-        updateSummary();
-        updateTimestamp();
-    </script>
+    <div class="footer">
+        <p>Eagle Agent Dashboard | Multi-Agent System | OpenClaw 2026.2.2-3</p>
+        <p style="margin-top: 10px; font-size: 12px;">
+            💡 Tip: All specialists send progress updates via their own bots. Reply to Eagle only.
+        </p>
+    </div>
 </body>
 </html>
